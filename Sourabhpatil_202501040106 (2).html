@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sourabh Patil — EDS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f5f3ef;
+      --surface:  #ffffff;
+      --border:   #e2ddd6;
+      --text:     #1a1714;
+      --muted:    #8a8278;
+      --accent:   #2563eb;
+      --accent-s: rgba(37,99,235,0.08);
+      --glow:     rgba(37,99,235,0.15);
+      --green:    #16a34a;
+      --green-bg: rgba(22,163,74,0.08);
+      --radius:   14px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 48px 20px 64px;
+      color: var(--text);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, #c8c0b4 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .identity {
+      margin-bottom: 32px;
+      padding: 0 4px;
+    }
+
+    .identity-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .identity h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2.4rem;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .identity h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+
+    .chip span { color: var(--text); font-weight: 500; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 28px rgba(0,0,0,0.07), 0 0 0 3px var(--glow);
+    }
+
+    .section-label {
+      padding: 14px 20px 10px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      background: #faf9f7;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.18s ease;
+      opacity: 0;
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    .row:last-child { border-bottom: none; }
+    .row:hover { background: var(--accent-s); }
+    .row:hover .row-title { color: var(--accent); }
+    .row:hover .row-arrow { opacity: 1; transform: translateX(0); }
+    .row:hover .tick { transform: scale(1.1); }
+
+    .row:nth-child(1) { animation-delay: 0.15s; }
+    .row:nth-child(2) { animation-delay: 0.22s; }
+    .row:nth-child(3) { animation-delay: 0.29s; }
+    .row:nth-child(4) { animation-delay: 0.36s; }
+    .row:nth-child(5) { animation-delay: 0.43s; }
+    .row:nth-child(6) { animation-delay: 0.50s; }
+    .row:nth-child(7) { animation-delay: 0.57s; }
+    .row:nth-child(8) { animation-delay: 0.64s; }
+
+    .tick {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--green-bg);
+      border: 1px solid rgba(22,163,74,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .tick svg {
+      width: 12px; height: 12px;
+      stroke: var(--green);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    .row-body { flex: 1; min-width: 0; }
+
+    .row-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 1px;
+    }
+
+    .row-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.18s ease;
+    }
+
+    .row-arrow {
+      width: 18px; height: 18px;
+      flex-shrink: 0;
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .row-arrow svg {
+      width: 100%; height: 100%;
+      stroke: var(--accent);
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .badge {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-s);
+      color: var(--accent);
+      border: 1px solid rgba(37,99,235,0.15);
+      flex-shrink: 0;
+    }
+
+    .divider-row {
+      padding: 7px 20px;
+      background: #faf9f7;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .divider-row span {
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #bbb5ad;
+    }
+
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 11.5px;
+      color: #b5afa7;
+    }
+
+    .identity { animation: fadeUp 0.45s ease both; }
+    .card     { animation: fadeUp 0.45s ease 0.08s both; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="identity">
+    <span class="identity-tag">EDS Submission Portal</span>
+    <h1>Sourabh <em>Vijaykumar</em> Patil</h1>
+    <div class="chips">
+      <div class="chip">PRN <span>202501040106</span></div>
+      <div class="chip">Class <span>CS2</span></div>
+      <div class="chip">Batch <span>C21</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">Submissions &amp; Resources</div>
+
+    <a class="row" href="https://drive.google.com/file/d/1Qcj_RyXASObMrCSY-zr_1aVOP7ZtBGz2/view?usp=drive_link" target="_blank">
+      <div class="tick"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="row-body">
+        <div class="row-label">Video Demonstration</div>
+        <div class="row-title">Watch the video here</div>
+      </div>
+      <span class="badge">Video</span>
+      <div class="row-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+    </a>
+
+    <a class="row" href="https://drive.google.com/file/d/1piGLZJQGP_j04thTaE5fNGacBXonI1lO/view?usp=drive_link" target="_blank">
+      <div class="tick"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="row-body">
+        <div class="row-label">CodeTantra Completion Link</div>
+        <div class="row-title">View my CodeTantra completion</div>
+      </div>
+      <span class="badge">PDF</span>
+      <div class="row-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+    </a>
+
+    <a class="row" href="https://drive.google.com/file/d/1TzCA8FwkurQog86cH0DRNY3__FRB9iMH/view?usp=drive_link" target="_blank">
+      <div class="tick"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="row-body">
+        <div class="row-label">Cisco Networking Academy</div>
+        <div class="row-title">Download Certificate</div>
+      </div>
+      <span class="badge">PDF</span>
+      <div class="row-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+    </a>
+
+    <div class="divider-row"><span>Practicals</span></div>
+
+    <a class="row" href="https://drive.google.com/file/d/1T64iNxfRuHpowOfQBMhXiwfj1GXj3Cwf/view?usp=drive_link" target="_blank">
+      <div class="tick"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="row-body">
+        <div class="row-label">Unit 1 · Python Basics</div>
+        <div class="row-title">Practical 1</div>
+      </div>
+      <div class="row-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+    </a>
+
+    <a class="row" href="https://drive.google.com/file/d/1_1J0tXle3F8Kf9GYxwlieusxdlL5CmO1/view?usp=drive_link" target="_blank">
+      <div class="tick"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="row-body">
+        <div class="row-label">Unit 2 · Lists &amp; Dicts</div>
+        <div class="row-title">Practical 2</div>
+      </div>
+      <div class="row-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+    </a>
+
+    <a class="row" href="https://drive.google.com/file/d/19ac25BBcj8Rv4CLsJy-dy5mYwwpd7uzj/view?usp=drive_link" target="_blank">
+      <div class="tick"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="row-body">
+        <div class="row-label">Unit 3 · NumPy</div>
+        <div class="row-title">Practical 3</div>
+      </div>
+      <div class="row-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+    </a>
+
+    <a class="row" href="https://drive.google.com/file/d/1km-fz0kJ2oV6iI9RFjSgXZE0yqH_P9PQ/view?usp=drive_link" target="_blank">
+      <div class="tick"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="row-body">
+        <div class="row-label">Unit 4 · Pandas</div>
+        <div class="row-title">Practical 4</div>
+      </div>
+      <div class="row-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+    </a>
+
+    <a class="row" href="https://drive.google.com/file/d/18pYwNubnUJ6__jIsqjqtJ67kjPQM8wXD/view?usp=drive_link" target="_blank">
+      <div class="tick"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="row-body">
+        <div class="row-label">Unit 5 · Matplotlib</div>
+        <div class="row-title">Practical 5</div>
+      </div>
+      <div class="row-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+    </a>
+
+  </div>
+
+  <div class="footer">Sourabhpatil_202501040106 &nbsp;·&nbsp; CS2 – C21 &nbsp;·&nbsp; EDS 2026</div>
+
+</div>
+</body>
+</html>
